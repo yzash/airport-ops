@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-paper-2 text-ink font-sans antialiased;
+    font-feature-settings: 'ss01', 'cv01';
+  }
+  /* Sharp corners everywhere (Doctrine). The Live pill opts back in. */
+  * {
+    border-radius: 0;
+  }
+  .pill {
+    border-radius: 9999px;
+  }
+}
+
+@layer components {
+  .num {
+    @apply font-sans tabular-nums tracking-tight;
+    font-variant-numeric: tabular-nums;
+  }
+  .mono {
+    @apply font-mono;
+    font-feature-settings: 'tnum';
+  }
+  .label {
+    @apply font-mono uppercase tracking-wider text-[11px] text-muted-2;
+  }
+  .hairline {
+    @apply border-rule;
+  }
+  .serif-accent {
+    @apply font-serif italic text-accent;
+  }
+}
+
+/* ── Demo-specific effects ──────────────────────────────────────────────── */
+.stale-veil {
+  filter: grayscale(0.85) blur(0.4px) opacity(0.62);
+  transition: filter 600ms ease;
+}
+.fresh-veil {
+  filter: none;
+  transition: filter 600ms ease;
+}
+
+.blur-figure {
+  filter: blur(6px);
+  user-select: none;
+}
+
+@keyframes flowDot {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(var(--flow-distance, 120px));
+    opacity: 0;
+  }
+}
+
+@keyframes blinkLive {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+.live-dot {
+  animation: blinkLive 1.8s ease-in-out infinite;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fade-up {
+  animation: fadeUp 360ms ease both;
+}
+
+/* Thin, restrained scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #e5e5e5;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d5d5d5;
+}
