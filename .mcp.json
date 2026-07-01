@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "devx_hiring": {
+      "type": "http",
+      "url": "https://join.devxlabs.ai/mcp/core",
+      "headers": {
+        "Authorization": "Bearer ${DEVX_HIRING_TOKEN}"
+      }
+    }
+  }
+}
